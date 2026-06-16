@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabPulse</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </div>
+      <h1>TabPulse</h1>
+    </header>
+
+    <div class="interval-section">
+      <span class="section-label">Refresh Interval</span>
+      <div class="presets">
+        <button class="preset-btn" data-ms="1000">1s</button>
+        <button class="preset-btn" data-ms="3000">3s</button>
+        <button class="preset-btn" data-ms="5000">5s</button>
+        <button class="preset-btn" data-ms="10000">10s</button>
+        <button class="preset-btn" data-ms="30000">30s</button>
+        <button class="preset-btn" data-ms="60000">1m</button>
+        <button class="preset-btn" data-ms="300000">5m</button>
+      </div>
+      <div class="custom-input-row">
+        <span class="custom-label">Custom</span>
+        <div class="time-inputs">
+          <div class="time-field">
+            <input type="number" id="inputHours" min="0" max="23" value="0" placeholder="0" />
+            <span class="unit">h</span>
+          </div>
+          <div class="separator">:</div>
+          <div class="time-field">
+            <input type="number" id="inputMinutes" min="0" max="59" value="0" placeholder="0" />
+            <span class="unit">m</span>
+          </div>
+          <div class="separator">:</div>
+          <div class="time-field">
+            <input type="number" id="inputSeconds" min="1" max="59" value="5" placeholder="5" />
+            <span class="unit">s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs-section">
+      <div class="tabs-header">
+        <span class="section-label">Tabs</span>
+        <button class="toggle-all-btn" id="toggleAllBtn">Select All</button>
+      </div>
+      <div class="tab-list" id="tabList"></div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Stopped</span>
+      <span class="countdown" id="countdown"></span>
+    </div>
+
+    <button class="action-btn" id="actionBtn">
+      <span id="btnIcon">▶</span>
+      <span id="btnText">Start Refresh</span>
+    </button>
+
+    <p class="note" id="errorMsg"></p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
