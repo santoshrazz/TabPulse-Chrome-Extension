@@ -1,0 +1,11 @@
+{
+  "name": "icon-generator",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "sharp": "^0.33.0"
+  }
+}
